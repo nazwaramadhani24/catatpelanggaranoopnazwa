@@ -1,0 +1,1 @@
+<footer class="app-footer">© <?= date('Y') ?> Catatan Pelanggaran Siswa</footer>

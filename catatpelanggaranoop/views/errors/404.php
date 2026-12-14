@@ -1,0 +1,1 @@
+<?php require __DIR__.'/../component/header.php'; ?><div class="error-box"><h1>404</h1><h2>Halaman tidak ditemukan</h2><p>Halaman yang kamu cari tidak tersedia.</p><a class="btn btn-primary" href="<?= e(url('home')) ?>">Kembali ke Beranda</a></div><?php require __DIR__.'/../component/footerjs.php'; ?>

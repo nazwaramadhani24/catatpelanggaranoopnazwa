@@ -1,0 +1,2 @@
+<?php $basePath = rtrim(str_replace('\\','/',dirname($_SERVER['SCRIPT_NAME'])), '/'); if($basePath==='/')$basePath=''; ?>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Catatan Pelanggaran Siswa</title><link rel="stylesheet" href="<?= e($basePath) ?>/assets/css/style.css?v=22"></head><body class="internal-body">

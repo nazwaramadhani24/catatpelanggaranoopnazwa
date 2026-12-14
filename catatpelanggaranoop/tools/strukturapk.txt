@@ -1,0 +1,44 @@
+catatpelanggaran_oop/
+├── index.php
+├── composer.json
+├── koneksi.php
+├── assets/
+│   ├── css/style.css
+│   ├── js/app.js
+│   └── images/
+│       ├── user/
+│       ├── siswa/
+│       └── pelanggaran/
+└── tools/   
+    ├── strukturapk.txt    
+    └── strukturdb.sql
+├── src/
+│   ├── Support/helpers.php
+│   ├── Models/
+│   │   ├── BaseModel.php
+│   │   ├── User.php
+│   │   ├── Siswa.php
+│   │   ├── Kategori.php
+│   │   ├── Pelanggaran.php
+│   │   └── Catatan.php
+│   └── Controllers/
+│       ├── BaseCrudController.php
+│       ├── LandingController.php
+│       ├── AuthController.php
+│       ├── DashboardController.php
+│       ├── UserController.php
+│       ├── SiswaController.php
+│       ├── KategoriController.php
+│       ├── PelanggaranController.php
+│       ├── CatatanController.php
+│       └── LaporanController.php
+├── views/
+│   ├── Landing/
+│   ├── Auth/
+│   ├── Dashboard/
+│   ├── Crud/
+│   ├── Catatan/
+│   ├── Laporan/
+│   ├── errors/
+│   └── component/
+

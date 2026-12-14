@@ -1,0 +1,13 @@
+{
+    "name": "nazwa/catat-pelanggaran",
+    "description": "Aplikasi Catatan Pelanggaran Siswa berbasis PHP OOP MVC",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

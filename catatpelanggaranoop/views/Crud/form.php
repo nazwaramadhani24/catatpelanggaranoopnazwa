@@ -1,0 +1,14 @@
+<?php require __DIR__.'/../component/header.php'; require __DIR__.'/../component/user/navbar.php'; ?>
+<div class="app-layout"><?php require __DIR__.'/../component/user/sidebar.php'; ?><main class="app-main">
+<div class="page-heading"><div><span class="eyebrow blue">FORMULIR DATA</span><h1><?= e($title) ?></h1><p>Lengkapi informasi berikut dengan benar.</p></div><a class="btn btn-light" href="<?= e(url($page)) ?>">← Kembali</a></div>
+<?php if($page==='siswa' && $action==='store'): ?><div class="guide-note" style="margin:0 0 18px">Password awal siswa otomatis menggunakan NIS yang didaftarkan. Contoh: NIS 123456, password awal 123456.</div><?php endif; ?><div class="panel form-panel"><form method="post" action="<?= e(url($page.($action==='store'?'store':'update'))) ?>"><?= csrfField() ?><?php if(!empty($id)): ?><input type="hidden" name="id" value="<?= (int)$id ?>"><?php endif; ?>
+<div class="form-grid">
+<?php foreach($fields as $f): $name=$f['name']; $value=$row[$name]??''; $required=!empty($f['required']) && !($action==='update' && !empty($f['optional_edit'])); ?>
+<div class="field <?= $f['type']==='textarea'?'wide':'' ?>"><label><?= e($f['label']) ?><?= $required?' *':'' ?></label>
+<?php if($f['type']==='textarea'): ?><textarea name="<?= e($name) ?>" rows="4"><?= e($value) ?></textarea>
+<?php elseif($f['type']==='select'): ?><select name="<?= e($name) ?>" <?= $required?'required':'' ?>><option value="">-- Pilih <?= e($f['label']) ?> --</option>
+<?php $opts=!empty($f['options_key'])?($extra[$f['options_key']]??[]):($f['options']??[]); foreach($opts as $k=>$v): if(is_array($v)){ $ov=$f['options_key']==='categories'?$v['id']:($v['id']??''); $label=$f['options_key']==='categories'?$v['nama']:($f['options_key']==='students'?$v['nama'].' - '.$v['kelas'].' ('.$v['nis'].')':$v['namakategori'].' - '.$v['nama'].' ('.$v['poin'].' poin)'); }else{$ov=$k;$label=$v;} ?><option value="<?= e($ov) ?>" <?= (string)$value===(string)$ov?'selected':'' ?>><?= e($label) ?></option><?php endforeach; ?></select>
+<?php else: ?><input type="<?= e($f['type']) ?>" name="<?= e($name) ?>" value="<?= $f['type']==='password'?'':e($value) ?>" <?= $required?'required':'' ?> <?= $f['type']==='number'?'min="0"':'' ?> placeholder="<?= $f['type']==='password' && $action==='update'?'Kosongkan jika tidak ingin mengganti password':'Masukkan '.e(strtolower($f['label'])) ?>"><?php endif; ?>
+<?php if($name==='password' && $action==='update'): ?><small>Kosongkan jika password tidak ingin diubah.</small><?php endif; ?></div>
+<?php endforeach; ?></div><div class="form-actions"><button class="btn btn-primary" type="submit">Simpan Data</button><a class="btn btn-light" href="<?= e(url($page)) ?>">Batal</a></div></form></div>
+<?php require __DIR__.'/../component/user/footer.php'; ?></main></div><?php require __DIR__.'/../component/footerjs.php'; ?>
